@@ -1,0 +1,18 @@
+# Additions to arch/arm64/configs/kvims_defconfig for VIM3 retrogaming + viz + HEVC
+# Apply via:  ./scripts/kconfig/merge_config.sh -m .config defconfig-additions.txt
+# then `make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- olddefconfig`
+
+# DS4/DS5 controller HID driver (BT + USB)
+CONFIG_LEDS_CLASS_MULTICOLOR=y
+CONFIG_HID_PLAYSTATION=y
+CONFIG_PLAYSTATION_FF=y
+
+# Hardware video decode (h264/vp9/mpeg + HEVC after the codec_hevc.c port)
+CONFIG_VIDEO_MESON_VDEC=m
+CONFIG_VIDEO_MESON_GE2D=m
+
+# HDMI-CEC (TV remote can drive vim3)
+CONFIG_CEC_MESON_G12A_AO=m
+
+# GPU thermal cooling-device registration (panfrost)
+CONFIG_DEVFREQ_THERMAL=y

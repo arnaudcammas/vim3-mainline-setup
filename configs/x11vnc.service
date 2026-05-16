@@ -1,0 +1,19 @@
+[Unit]
+Description=x11vnc mirror of HDMI display :0
+After=display-manager.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# -auth guess: auto-locate X authority (handles lightdm->user session handover)
+# -loop: keep retrying if X session disappears (re-login etc.)
+# -shared: allow multiple simultaneous viewers
+# -forever: don't exit after first disconnect
+# -nopw: no VNC password (we restrict access via UFW to LAN only)
+# -rfbport 5900: standard VNC port
+ExecStart=/usr/bin/x11vnc -display :0 -auth guess -loop -forever -shared -nopw -rfbport 5900 -bg=no
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

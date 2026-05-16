@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=YouTube
+Comment=Browse YouTube in Firefox (uBlock Origin enabled)
+Exec=/usr/local/bin/launch-cineby.sh https://www.youtube.com
+Icon=firefox-esr
+Terminal=false
+Categories=AudioVideo;Video;Network;
+StartupNotify=true

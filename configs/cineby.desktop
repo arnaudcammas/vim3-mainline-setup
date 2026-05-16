@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Cineby (Streaming)
+Comment=Browse cineby.gd in Firefox (uBlock Origin enabled)
+Exec=/usr/local/bin/launch-cineby.sh
+Icon=firefox-esr
+Terminal=false
+Categories=AudioVideo;Video;Network;
+StartupNotify=true

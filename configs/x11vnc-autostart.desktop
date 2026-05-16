@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=x11vnc (LAN VNC mirror)
+Comment=Mirror X session on port 5900 (LAN only via UFW)
+Exec=sh -c "x11vnc -display :0 -auth /run/user/$(id -u)/lightdm/xauthority -loop -forever -shared -nopw -rfbport 5900 -listen 0.0.0.0"
+Hidden=false
+NoDisplay=false
+X-GNOME-Autostart-enabled=true
